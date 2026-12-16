@@ -1,0 +1,53 @@
+# Просмотры Википедии как индикатор общественного интереса
+
+Курсовой проект по дисциплине "Наука о данных и аналитика больших объемов информации". КРСУ, группа ПИМ-26, 2026 год.
+
+Набор данных: просмотры статей русской Википедии за 51 день, 118,7 млн строк, 9,6 ГБ текста. Хранение в HDFS, обработка в Apache Spark, запуск в Docker.
+
+## Запуск
+
+Нужны Docker Desktop, 16 ГБ памяти и 15 ГБ свободного места.
+
+1. Скачать проект: `git clone https://github.com/aelavino2/wiki-pageviews.git`
+2. Запустить Docker Desktop.
+3. Запустить `start.bat`. Он соберет контейнеры, скачает данные и загрузит их в HDFS. Первый запуск занимает 20-30 минут, это зависит от интернета. Дальше около минуты.
+
+Откроется показ набора данных: http://localhost:8888/lab/tree/show.ipynb. Состояние HDFS: http://localhost:9870.
+
+Остановить: `stop.bat`. Данные сохраняются.
+
+## Файлы
+
+| Файл | Что делает |
+|:---|:---|
+| `src/collect.py` | скачивает день с сайта Wikimedia и оставляет русский раздел |
+| `src/download.py` | скачивает готовый набор |
+| `src/load.py` | разбирает строки и записывает таблицы в HDFS |
+| `src/check.py` | сверяет число строк и просмотров |
+| `src/wiki.py` | подключение к Spark и таблицам |
+| `show.ipynb` | показ набора данных |
+| `tasks` | заготовки 10 задач |
+| `docs` | основа отчета |
+
+## Таблицы
+
+| Таблица | Поля |
+|:---|:---|
+| `daily` | date, title, page_id, access, views |
+| `hourly` | date, title, page_id, access, hour, views |
+| `api_daily`, `api_monthly` | date, access, agent, views |
+| `api_top` | date, rank, title, views |
+| `api_article` | title, date, views |
+
+## Работа над задачей
+
+```
+git checkout -b task-01
+git add tasks/task_01.ipynb
+git commit -m "Задача 1"
+git push -u origin task-01
+```
+
+После этого открыть Pull request на GitHub.
+
+Время расчета показывает `%%time` в первой строке ячейки. Перед следующей задачей закройте предыдущую: Kernel > Shut Down Kernel, иначе не хватит памяти.

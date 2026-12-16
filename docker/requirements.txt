@@ -1,0 +1,8 @@
+pyspark==3.5.3
+jupyterlab==4.2.5
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+matplotlib==3.9.2
+scikit-learn==1.5.2
+statsmodels==0.14.4

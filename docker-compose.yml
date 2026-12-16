@@ -1,0 +1,46 @@
+services:
+  namenode:
+    image: apache/hadoop:3.3.6
+    hostname: namenode
+    user: root
+    command: ["hdfs", "namenode"]
+    env_file: ./docker/hadoop.env
+    environment:
+      ENSURE_NAMENODE_DIR: /hadoop/dfs/name
+    ports:
+      - "127.0.0.1:9870:9870"
+    volumes:
+      - hdfs_name:/hadoop/dfs
+    healthcheck:
+      test: hdfs dfsadmin -safemode get | grep -q OFF
+      interval: 1m
+      timeout: 20s
+      start_period: 3m
+      start_interval: 3s
+
+  datanode:
+    image: apache/hadoop:3.3.6
+    hostname: datanode
+    user: root
+    command: ["hdfs", "datanode"]
+    env_file: ./docker/hadoop.env
+    depends_on: [namenode]
+    volumes:
+      - hdfs_data:/hadoop/dfs
+
+  spark:
+    build: ./docker
+    hostname: spark
+    init: true
+    depends_on:
+      namenode:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8888:8888"
+      - "127.0.0.1:4040:4040"
+    volumes:
+      - ./:/work
+
+volumes:
+  hdfs_name:
+  hdfs_data:
