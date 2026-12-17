@@ -1,9 +1,9 @@
 from wiki import open_tables, sql
 
 EXPECTED = {
-    "дней": ("SELECT count(DISTINCT date) FROM daily", 51),
-    "строк в daily": ("SELECT count(*) FROM daily", 118686444),
-    "просмотров в daily": ("SELECT sum(views) FROM daily", 1368594273),
+    "дней": ("SELECT count(DISTINCT date) FROM daily", 93),
+    "строк в daily": ("SELECT count(*) FROM daily", 220104441),
+    "просмотров в daily": ("SELECT sum(views) FROM daily", 2430163682),
     "строк в hourly": ("SELECT count(*) FROM hourly", 132762675),
     "статей в api_article": ("SELECT count(DISTINCT title) FROM api_article", 500),
 }
