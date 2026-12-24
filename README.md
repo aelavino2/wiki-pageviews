@@ -28,7 +28,7 @@
 | `src/check.py` | сверяет число строк и просмотров |
 | `src/wiki.py` | подключение к Spark и таблицам |
 | `show.ipynb` | показ набора данных |
-| `tasks` | заготовки 10 задач |
+| `analysis` | 10 задач анализа |
 | `docs` | основа отчета |
 
 ## Таблицы
@@ -45,7 +45,7 @@
 
 ```
 git checkout -b task-01
-git add tasks/task_01.ipynb
+git add analysis/task_1_hours.ipynb
 git commit -m "Задача 1"
 git push -u origin task-01
 ```
